@@ -223,6 +223,13 @@
     /* ==========================================================================
        1. SITE HEADER MASTHEAD (SOVEREIGN NAVY + HARVEST GOLD RULE)
        ========================================================================== */
+    .top-sticky-shell {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background-color: var(--bg-surface);
+    }
+
     .site-header {
       background-color: var(--bgn-navy);
       color: #ffffff;
@@ -376,9 +383,12 @@
       gap: 4px;
     }
 
-    @media (min-width: 1024px) {
+    @media (min-width: 960px) {
       .desktop-top-nav {
-        display: flex;
+        display: none;
+      }
+      body {
+        padding-left: 68px;
       }
     }
 
@@ -450,6 +460,176 @@
     .sidebar-drawer.drawer-open {
       transform: translateX(0);
       box-shadow: var(--shadow-overlay);
+    }
+
+    .sidebar-nav-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Desktop Mini-Rail Sidebar (Collapsed = 4 icons, Click = Expanded + Blur Backdrop) */
+    @media (min-width: 960px) {
+      .btn-header-menu,
+      .brand-home-btn {
+        display: none !important;
+      }
+      .sidebar-drawer {
+        width: 68px;
+        transform: translateX(0);
+        transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+        overflow-x: hidden;
+        border-right: 1px solid rgba(255, 255, 255, 0.14);
+        cursor: pointer;
+      }
+      .sidebar-drawer.drawer-open {
+        width: 268px;
+        box-shadow: var(--shadow-overlay);
+        border-right: 2px solid var(--bgn-gold-rule);
+        cursor: default;
+      }
+      .sidebar-body {
+        padding: 14px 11px !important;
+        overflow-x: hidden !important;
+      }
+      .sidebar-top-row {
+        justify-content: flex-start;
+        padding-left: 0;
+        padding-bottom: 12px;
+      }
+      .sidebar-brand-btn {
+        padding: 0;
+        gap: 10px;
+      }
+      .sidebar-brand-logo {
+        width: 44px !important;
+        height: 44px !important;
+        padding: 5px;
+      }
+      .sidebar-nav-list .nav-btn {
+        justify-content: flex-start;
+        padding: 0 12px !important;
+        gap: 12px;
+        min-height: 44px;
+        border-left-width: 0;
+        border-radius: 10px;
+        white-space: nowrap;
+      }
+      .floating-nav-dock.dock-bottom-left {
+        left: 84px !important;
+      }
+      #floatingMenuBtn {
+        display: none !important;
+      }
+      .sidebar-brand-text,
+      .sidebar-close-btn,
+      .sidebar-group-label,
+      .sidebar-nav-text,
+      .sidebar-scope-block,
+      .sidebar-footer {
+        opacity: 0;
+        white-space: nowrap;
+        pointer-events: none;
+        transition: opacity 0.16s ease;
+      }
+      .sidebar-drawer.drawer-open .sidebar-brand-text,
+      .sidebar-drawer.drawer-open .sidebar-close-btn,
+      .sidebar-drawer.drawer-open .sidebar-group-label,
+      .sidebar-drawer.drawer-open .sidebar-nav-text,
+      .sidebar-drawer.drawer-open .sidebar-scope-block,
+      .sidebar-drawer.drawer-open .sidebar-footer {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .sidebar-rail-hint {
+        margin: auto auto 14px;
+        width: 44px;
+        height: 36px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.08);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        font-weight: 800;
+        color: #e2e8f0;
+        cursor: pointer;
+        transition: background-color 0.16s ease, opacity 0.12s ease;
+      }
+      .sidebar-rail-hint:hover {
+        background: rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+      }
+      .sidebar-drawer.drawer-open .sidebar-rail-hint {
+        display: none;
+      }
+    }
+
+    @media (max-width: 959px) {
+      .btn-header-menu,
+      .sidebar-drawer,
+      .sidebar-backdrop,
+      .sidebar-rail-hint {
+        display: none !important;
+      }
+      body {
+        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+      }
+      .floating-wa-dock {
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      .floating-nav-dock {
+        display: none !important;
+      }
+    }
+
+    /* Mobile Bottom Navigation Bar (4 Icons) */
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    @media (max-width: 959px) {
+      .mobile-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 65;
+        height: calc(60px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        background: #ffffff;
+        border-top: 1px solid var(--border-subtle);
+        box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.08);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        align-items: center;
+      }
+      .mobile-bottom-btn {
+        height: 100%;
+        border: none;
+        background: transparent;
+        color: var(--ink-muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 4px 2px;
+        cursor: pointer;
+      }
+      .mobile-bottom-btn.is-active {
+        color: var(--bgn-navy);
+        font-weight: 800;
+      }
+      .mobile-bottom-btn.is-active svg {
+        stroke: var(--bgn-navy);
+      }
     }
 
     .sidebar-body {
@@ -580,24 +760,99 @@
        3. STICKY REGION SCOPE BAR (10 KABUPATEN / KOTA)
        ========================================================================== */
     .scope-bar {
-      position: sticky;
-      top: 0;
+      position: relative;
       z-index: 30;
       background-color: var(--bg-surface);
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .scope-bar-inner {
-      padding-block: 10px;
+      padding-block: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+      position: relative;
     }
 
     .scope-header-row {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 0;
+      flex-shrink: 0;
+    }
+
+    .scope-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      min-width: 0;
+      position: relative;
+    }
+
+    .scope-dd-btn {
+      min-height: 34px !important;
+      padding: 5px 10px !important;
+      font-size: 0.74rem !important;
+      max-width: min(230px, 56vw);
+    }
+
+    .scope-dd-btn-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .scope-dd-panel {
+      right: 0 !important;
+      left: auto !important;
+      width: min(245px, calc(100vw - 24px)) !important;
+      min-width: 0 !important;
+      padding: 8px !important;
+    }
+
+    .scope-kab-item {
+      width: 100%;
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      padding: 6px 8px;
+      border: none;
+      background: transparent;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .scope-kab-item:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .scope-kab-item.is-selected {
+      background-color: var(--bgn-navy-tint);
+      color: var(--bgn-navy);
+      font-weight: 800;
+    }
+
+    .scope-kab-count {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      flex-shrink: 0;
+    }
+
+    .scope-kab-item.is-selected .scope-kab-count {
+      background: var(--bgn-navy);
+      color: #ffffff;
     }
 
     .scope-label {
@@ -1351,6 +1606,8 @@
     .map-stage-wrap {
       position: relative;
       width: 100%;
+      isolation: isolate;
+      z-index: 1;
     }
 
     #map {
@@ -1549,7 +1806,25 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+    }
+
+    @media (min-width: 960px) {
+      .table-controls-cluster {
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+      }
+      .table-controls-cluster .segmented-btn {
+        padding: 7px 11px;
+        font-size: 0.78rem;
+        white-space: nowrap;
+      }
+      .table-controls-cluster .btn-dropdown,
+      .table-controls-cluster .btn-secondary-sm {
+        padding: 7px 10px;
+        font-size: 0.76rem;
+        white-space: nowrap;
+      }
     }
 
     /* Dropdown Filter Menu */
@@ -2028,7 +2303,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 90;
+      z-index: 2000;
       background-color: rgba(15, 23, 42, 0.62);
       display: flex;
       align-items: center;
@@ -2313,7 +2588,8 @@
 <body>
   <a href="#mainContent" class="skip-link">Lewati ke konten utama</a>
 
-  <!-- 1. SITE HEADER MASTHEAD -->
+  <!-- 1. SITE HEADER MASTHEAD + STICKY WILAYAH BAR -->
+  <div class="top-sticky-shell">
   <header class="site-header">
     <div class="container-shell header-inner">
       <div class="header-brand-row">
@@ -2369,15 +2645,19 @@
   <!-- 2. SIDEBAR OFFCANVAS NAVIGATION DRAWER -->
   <div id="sidebarBackdrop" onclick="closeSidebar()" class="sidebar-backdrop" aria-hidden="true"></div>
 
-  <aside id="appSidebar" class="sidebar-drawer" aria-label="Menu navigasi portal">
+  <aside id="appSidebar" class="sidebar-drawer" aria-label="Menu navigasi portal"
+    onmouseenter="if(window.innerWidth >= 960 && !this.classList.contains('drawer-open')) openSidebar();"
+    onmouseleave="if(window.innerWidth >= 960 && this.classList.contains('drawer-open')) closeSidebar();"
+    onclick="if(window.innerWidth >= 960 && !this.classList.contains('drawer-open') && !event.target.closest('.nav-btn')) openSidebar();">
     <div class="sidebar-body">
       <div class="sidebar-top-row">
-        <button type="button" onclick="backToHomePage()" class="sidebar-brand-btn">
+        <button type="button" onclick="if(window.innerWidth >= 960 && !document.getElementById('appSidebar').classList.contains('drawer-open')){ event.stopPropagation(); openSidebar(); } else { backToHomePage(); }" class="sidebar-brand-btn">
           <span class="sidebar-brand-logo">
             <img src="https://lh3.googleusercontent.com/d/1hQKpIvrOocxkkl0tCCilXE31tV3oWsot"
-              alt="" width="28" height="28">
+              alt="Lambang BGN" width="30" height="30"
+              onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1hQKpIvrOocxkkl0tCCilXE31tV3oWsot&sz=w500';">
           </span>
-          <span>
+          <span class="sidebar-brand-text">
             <strong style="display:block;font-size:0.75rem;color:#fbbf24;">Portal Publik BGN</strong>
             <span style="display:block;font-size:0.82rem;font-weight:700;">Kalimantan Timur</span>
           </span>
@@ -2392,21 +2672,33 @@
         <nav class="sidebar-nav-list" aria-label="Daftar halaman">
           <button type="button" onclick="switchPage('monitoring')" id="nav-monitoring"
             class="nav-btn nav-item-active" aria-current="page">
-            <span>Dashboard Monitoring</span>
+            <span class="sidebar-nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            </span>
+            <span class="sidebar-nav-text">Dashboard Monitoring</span>
           </button>
           <button type="button" onclick="switchPage('direktori')" id="nav-direktori" class="nav-btn">
-            <span>Direktori dan Profil SPPG</span>
+            <span class="sidebar-nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+            </span>
+            <span class="sidebar-nav-text">Direktori dan Profil SPPG</span>
           </button>
           <button type="button" onclick="switchPage('sertifikasi')" id="nav-sertifikasi" class="nav-btn">
-            <span>Audit Sertifikasi SPPG</span>
+            <span class="sidebar-nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <span class="sidebar-nav-text">Audit Sertifikasi SPPG</span>
           </button>
           <button type="button" onclick="switchPage('informasi')" id="nav-informasi" class="nav-btn">
-            <span>Informasi dan Panduan</span>
+            <span class="sidebar-nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            </span>
+            <span class="sidebar-nav-text">Informasi dan Panduan</span>
           </button>
         </nav>
       </div>
 
-      <div style="padding-top:14px;border-top:1px solid rgba(255,255,255,0.16);">
+      <div class="sidebar-scope-block" style="padding-top:14px;border-top:1px solid rgba(255,255,255,0.16);">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
           <label for="sidebarKabSelect" class="sidebar-group-label" style="margin:0;padding:0;">
             Filter Cakupan Wilayah
@@ -2435,52 +2727,41 @@
     </div>
   </aside>
 
-  <!-- 3. STICKY REGION FILTER BAR -->
+  <!-- 3. STICKY REGION FILTER BAR (MINIMALIST 1-ROW & DYNAMIC) -->
   <nav class="scope-bar" aria-label="Pilihan wilayah Kabupaten dan Kota">
-    <div class="container-shell scope-bar-inner">
-      <div class="scope-header-row">
-        <span class="scope-label">Pilih cakupan wilayah Kabupaten atau Kota:</span>
-        <button type="button" id="btnResetKab" onclick="selectKabupaten('SEMUA')" class="btn-link-reset hidden">
-          Kembali ke Seluruh Kalimantan Timur
-        </button>
-      </div>
-      <div id="kabPillsContainer" class="kab-strip" role="group" aria-label="Daftar 10 Kabupaten dan Kota">
-        <button type="button" onclick="selectKabupaten('SEMUA')" id="pill-SEMUA" class="kab-pill active" aria-pressed="true">
-          <span>Seluruh Kaltim</span>
-        </button>
-        <button type="button" onclick="selectKabupaten('KOTA BALIKPAPAN')" id="pill-KOTA BALIKPAPAN" class="kab-pill" aria-pressed="false">
-          <span>KOTA BALIKPAPAN</span>
-        </button>
-        <button type="button" onclick="selectKabupaten('KOTA SAMARINDA')" id="pill-KOTA SAMARINDA" class="kab-pill" aria-pressed="false">
-          <span>KOTA SAMARINDA</span>
-        </button>
-        <button type="button" onclick="selectKabupaten('KOTA BONTANG')" id="pill-KOTA BONTANG" class="kab-pill" aria-pressed="false">
-          <span>KOTA BONTANG</span>
-        </button>
-        <button type="button" onclick="selectKabupaten('PASER')" id="pill-PASER" class="kab-pill" aria-pressed="false">
-          <span>PASER</span>
-        </button>
-        <button type="button" onclick="selectKabupaten('PENAJAM PASER UTARA')" id="pill-PENAJAM PASER UTARA" class="kab-pill" aria-pressed="false">
-          <span>PENAJAM PASER UTARA</span>
-        </button>
-        <button type="button" onclick="selectKabupaten('KUTAI KARTANEGARA')" id="pill-KUTAI KARTANEGARA" class="kab-pill" aria-pressed="false">
-          <span>KUTAI KARTANEGARA</span>
-        </button>
-        <button type="button" onclick="selectKabupaten('KUTAI BARAT')" id="pill-KUTAI BARAT" class="kab-pill" aria-pressed="false">
-          <span>KUTAI BARAT</span>
-        </button>
-        <button type="button" onclick="selectKabupaten('KUTAI TIMUR')" id="pill-KUTAI TIMUR" class="kab-pill" aria-pressed="false">
-          <span>KUTAI TIMUR</span>
-        </button>
-        <button type="button" onclick="selectKabupaten('BERAU')" id="pill-BERAU" class="kab-pill" aria-pressed="false">
-          <span>BERAU</span>
-        </button>
-        <button type="button" onclick="selectKabupaten('MAHAKAM ULU')" id="pill-MAHAKAM ULU" class="kab-pill" aria-pressed="false">
-          <span>MAHAKAM ULU</span>
+    <div class="container-shell scope-bar-inner" style="justify-content:flex-end;">
+      <div class="scope-controls-row">
+        <span class="scope-label" style="text-transform:uppercase;font-weight:800;letter-spacing:0.03em;white-space:nowrap;">WILAYAH:</span>
+        <div id="scopeKabDropdownWrap" class="dropdown-anchor" style="position:static;">
+          <button type="button" id="scopeKabDropdownBtn" onclick="toggleScopeKabDropdown(event)"
+            class="btn-dropdown scope-dd-btn"
+            aria-expanded="false" aria-controls="scopeKabDropdownMenu">
+            <span id="scopeKabDropdownLabel" class="scope-dd-btn-label">Seluruh Kaltim</span>
+            <span aria-hidden="true" style="font-size:0.68rem;flex-shrink:0;">&#9662;</span>
+          </button>
+
+          <div id="scopeKabDropdownMenu" onclick="event.stopPropagation()" class="dropdown-panel hidden scope-dd-panel">
+            <div class="dropdown-panel-head" style="padding-bottom:6px;margin-bottom:4px;">
+              <span style="font-size:0.7rem;font-weight:800;color:var(--bgn-navy);">Pilih Wilayah Kaltim</span>
+              <button type="button" onclick="selectKabupaten('SEMUA')" class="btn-quick">Semua</button>
+            </div>
+            <div id="kabPillsContainer" class="dropdown-list-scroll" style="max-height:260px;">
+              <button type="button" onclick="selectKabupaten('SEMUA')" class="scope-kab-item is-selected">
+                <span>Seluruh Kaltim</span>
+                <span class="scope-kab-count">-</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="btnResetKab" onclick="selectKabupaten('SEMUA')" title="Reset ke Seluruh Kaltim"
+          aria-label="Reset ke Seluruh Kaltim" class="btn-link-reset hidden" style="min-height:34px;padding:5px 9px;flex-shrink:0;">
+          &#8634;
         </button>
       </div>
     </div>
   </nav>
+  </div>
 
   <!-- 4. MAIN WORKSPACE -->
   <main id="mainContent" tabindex="-1" class="container-shell main-workspace">
@@ -2726,6 +3007,12 @@
                 <span class="legend-item"><span class="legend-shape-ops" aria-hidden="true"></span> Beroperasi</span>
                 <span class="legend-item"><span class="legend-shape-stop" aria-hidden="true"></span> Stop / Suspend</span>
                 <span class="legend-item"><span class="legend-shape-idle" aria-hidden="true"></span> Belum Operasional</span>
+                <span class="legend-item"><span style="display:inline-block;width:10px;height:10px;border-radius:999px;background:#16a34a;border:2px solid #ffffff;box-shadow:0 0 0 1px #14532d;" aria-hidden="true"></span> Sekolah Dilayani</span>
+                <span class="legend-item"><span style="display:inline-block;width:10px;height:10px;border-radius:999px;background:#f97316;border:2px solid #ffffff;box-shadow:0 0 0 1px #9a3412;" aria-hidden="true"></span> Blank Spot (6 km)</span>
+                <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-weight:700;font-size:0.74rem;color:var(--bgn-navy);background:#eff6ff;border:1px solid #bfdbfe;padding:3px 9px;border-radius:999px;">
+                  <input type="checkbox" id="toggleSekolahLayer" checked onchange="renderSekolahLayer()" style="accent-color:#16a34a;cursor:pointer;" />
+                  <span>Simulasi Sekolah (<span id="sekolahCountBadge">0</span>)</span>
+                </label>
               </div>
             </div>
           </div>
@@ -2819,11 +3106,11 @@
             <div class="segmented-group" role="tablist" aria-label="Pilih mode tabel rekapitulasi">
               <button type="button" id="tabRekapModeMitra" role="tab" aria-selected="true"
                 onclick="switchRekapFilterMode('MITRA')" class="segmented-btn active">
-                Berdasarkan Mitra (PM)
+                Capaian PM
               </button>
               <button type="button" id="tabRekapModeStatus" role="tab" aria-selected="false"
                 onclick="switchRekapFilterMode('STATUS')" class="segmented-btn">
-                Berdasarkan Status SPPG
+                Status SPPG
               </button>
             </div>
 
@@ -2831,7 +3118,7 @@
             <div id="rekapMitraDropdownWrap" class="dropdown-anchor">
               <button type="button" id="rekapMitraDropdownBtn" onclick="toggleRekapMitraDropdown(event)"
                 class="btn-dropdown" aria-expanded="false" aria-controls="rekapMitraDropdownMenu">
-                <span id="rekapMitraDropdownLabel">Semua Jenis Mitra</span>
+                <span id="rekapMitraDropdownLabel">Semua Mitra</span>
                 <span aria-hidden="true" style="font-size:0.7rem;">&#9662;</span>
               </button>
 
@@ -2851,11 +3138,11 @@
               </div>
             </div>
 
-            <!-- Retained Status Dropdown Container (Hidden in Matrix Mode) -->
+            <!-- Filter Dropdown 16 Status SPPG (Mode 2) -->
             <div id="rekapStatusDropdownWrap" class="dropdown-anchor hidden">
               <button type="button" id="rekapStatusDropdownBtn" onclick="toggleRekapStatusDropdown(event)"
                 class="btn-dropdown" aria-expanded="false">
-                <span id="rekapStatusDropdownLabel">Semua Status SPPG (16)</span>
+                <span id="rekapStatusDropdownLabel">Semua Status (16)</span>
                 <span aria-hidden="true" style="font-size:0.7rem;">&#9662;</span>
               </button>
               <div id="rekapStatusDropdownMenu" onclick="event.stopPropagation()" class="dropdown-panel hidden">
@@ -2870,8 +3157,9 @@
               </div>
             </div>
 
-            <button type="button" onclick="selectKabupaten('SEMUA')" class="btn-secondary-sm">
-              Reset Cakupan Provinsi
+            <button type="button" id="rekapResetKabBtn" onclick="selectKabupaten('SEMUA')" class="btn-secondary-sm hidden"
+              style="background:#eff6ff;border-color:#93c5fd;color:#1d4ed8;">
+              &#8634; Reset
             </button>
           </div>
         </div>
@@ -3287,6 +3575,26 @@
     </button>
   </div>
 
+  <!-- 9. MOBILE BOTTOM NAVIGATION BAR (4 ICONS) -->
+  <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Navigasi cepat mobile">
+    <button type="button" id="mnav-monitoring" onclick="switchPage('monitoring')" class="mobile-bottom-btn is-active" aria-current="page">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      <span>Monitor</span>
+    </button>
+    <button type="button" id="mnav-direktori" onclick="switchPage('direktori')" class="mobile-bottom-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+      <span>SPPG</span>
+    </button>
+    <button type="button" id="mnav-sertifikasi" onclick="switchPage('sertifikasi')" class="mobile-bottom-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span>Sertifikasi</span>
+    </button>
+    <button type="button" id="mnav-informasi" onclick="switchPage('informasi')" class="mobile-bottom-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <span>Info</span>
+    </button>
+  </nav>
+
   <script type="module">
     window.__KALTIM_GAS_URL__ = (import.meta.env.VITE_GAS_URL || '').trim();
   </script>
@@ -3348,8 +3656,8 @@
     });
 
     function closeAllDropdownMenus() {
-      var ids = ['detailStatusDropdownMenu', 'rekapMitraDropdownMenu', 'rekapStatusDropdownMenu', 'mapSearchResultsDropdown'];
-      var btns = ['detailStatusDropdownBtn', 'rekapMitraDropdownBtn', 'rekapStatusDropdownBtn'];
+      var ids = ['detailStatusDropdownMenu', 'rekapMitraDropdownMenu', 'rekapStatusDropdownMenu', 'scopeKabDropdownMenu', 'mapSearchResultsDropdown'];
+      var btns = ['detailStatusDropdownBtn', 'rekapMitraDropdownBtn', 'rekapStatusDropdownBtn', 'scopeKabDropdownBtn'];
       ids.forEach(function (id) {
         var el = document.getElementById(id);
         if (el && !el.classList.contains('hidden')) el.classList.add('hidden');
@@ -3449,7 +3757,7 @@
       if (backdrop) backdrop.classList.remove('drawer-open');
       syncMenuButtonsState(false);
       document.body.style.overflow = '';
-      if (wasOpen) {
+      if (wasOpen && window.innerWidth < 960) {
         var headerBtn = document.getElementById('sidebarToggleBtn');
         if (headerBtn) headerBtn.focus();
       }
@@ -3473,6 +3781,7 @@
         var el = document.getElementById('page-' + p);
         var navBtn = document.getElementById('nav-' + p);
         var topBtn = document.getElementById('top-nav-' + p);
+        var mBtn = document.getElementById('mnav-' + p);
         var isTarget = (p === pageName);
 
         if (el) {
@@ -3495,6 +3804,15 @@
           } else {
             topBtn.classList.remove('is-current');
             topBtn.removeAttribute('aria-current');
+          }
+        }
+        if (mBtn) {
+          if (isTarget) {
+            mBtn.classList.add('is-active');
+            mBtn.setAttribute('aria-current', 'page');
+          } else {
+            mBtn.classList.remove('is-active');
+            mBtn.removeAttribute('aria-current');
           }
         }
       });
@@ -3807,6 +4125,8 @@
       }).addTo(map);
 
       markersLayer = L.layerGroup().addTo(map);
+      sekolahLayer = L.layerGroup().addTo(map);
+      loadPilotSekolahData();
     }
 
     function matchKabFromGeoProp(props) {
@@ -4479,6 +4799,19 @@
     // =========================================================================
     // REGION SCOPE SELECTION (10 KABUPATEN DAN KOTA)
     // =========================================================================
+    function toggleScopeKabDropdown(e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      var menu = document.getElementById('scopeKabDropdownMenu');
+      var btn = document.getElementById('scopeKabDropdownBtn');
+      if (!menu) return;
+      var willOpen = menu.classList.contains('hidden');
+      closeAllDropdownMenus();
+      if (willOpen) {
+        menu.classList.remove('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
     function renderKabPills() {
       var container = document.getElementById('kabPillsContainer');
       if (!container || !DB) return;
@@ -4486,9 +4819,9 @@
 
       var html =
         '<button type="button" onclick="selectKabupaten(\'SEMUA\')" id="pill-SEMUA" ' +
-        'class="kab-pill ' + (selectedKab === 'SEMUA' ? 'active' : '') + '" aria-pressed="' + (selectedKab === 'SEMUA' ? 'true' : 'false') + '">' +
+        'class="scope-kab-item ' + (selectedKab === 'SEMUA' ? 'is-selected' : '') + '">' +
         '<span>Seluruh Kaltim</span>' +
-        '<span class="kab-pill-count">' + totalUnitCount + '</span>' +
+        '<span class="scope-kab-count">' + totalUnitCount + '</span>' +
         '</button>';
 
       DB.kabList.forEach(function (k) {
@@ -4496,17 +4829,36 @@
         var isAct = (selectedKab === k.wilayah);
         html +=
           '<button type="button" onclick="selectKabupaten(\'' + k.wilayah + '\')" id="pill-' + k.wilayah + '" ' +
-          'class="kab-pill ' + (isAct ? 'active' : '') + '" aria-pressed="' + (isAct ? 'true' : 'false') + '">' +
+          'class="scope-kab-item ' + (isAct ? 'is-selected' : '') + '">' +
           '<span>' + k.wilayah + '</span>' +
-          '<span class="kab-pill-count">' + unitCount + '</span>' +
+          '<span class="scope-kab-count">' + unitCount + '</span>' +
           '</button>';
       });
 
       container.innerHTML = html;
+      updateScopeDropdownLabel(selectedKab);
+    }
+
+    function updateScopeDropdownLabel(kabName) {
+      var ddLabel = document.getElementById('scopeKabDropdownLabel');
+      var unitCount = (!DB || !DB.sppgItems) ? 0 : (
+        kabName === 'SEMUA'
+          ? DB.sppgItems.length
+          : DB.sppgItems.filter(function (s) { return s.kabupaten === kabName; }).length
+      );
+      var text = (kabName === 'SEMUA')
+        ? ('Seluruh Kaltim (' + unitCount + ')')
+        : (kabName + ' (' + unitCount + ')');
+      if (ddLabel) ddLabel.innerText = text;
     }
 
     function selectKabupaten(kabName, scrollToSppg) {
       selectedKab = kabName;
+      var scopeMenu = document.getElementById('scopeKabDropdownMenu');
+      var scopeBtn = document.getElementById('scopeKabDropdownBtn');
+      if (scopeMenu) scopeMenu.classList.add('hidden');
+      if (scopeBtn) scopeBtn.setAttribute('aria-expanded', 'false');
+
       var sideSelect = document.getElementById('sidebarKabSelect');
       if (sideSelect && sideSelect.value !== kabName) {
         sideSelect.value = kabName;
@@ -4516,15 +4868,14 @@
         sideBadge.innerText = (kabName === 'SEMUA') ? '10 Kab/Kota' : '1 Wilayah';
       }
 
-      document.querySelectorAll('.kab-pill').forEach(function (el) {
-        el.classList.remove('active');
-        el.setAttribute('aria-pressed', 'false');
+      document.querySelectorAll('.scope-kab-item').forEach(function (el) {
+        el.classList.remove('is-selected');
       });
       var activePill = document.getElementById('pill-' + kabName);
       if (activePill) {
-        activePill.classList.add('active');
-        activePill.setAttribute('aria-pressed', 'true');
+        activePill.classList.add('is-selected');
       }
+      updateScopeDropdownLabel(kabName);
 
       var scopeBadge = document.getElementById('activeScopeBadge');
       if (scopeBadge) {
@@ -4538,8 +4889,10 @@
       }
 
       var btnReset = document.getElementById('btnResetKab');
+      var rekapResetBtn = document.getElementById('rekapResetKabBtn');
       if (kabName === 'SEMUA') {
         if (btnReset) btnReset.classList.add('hidden');
+        if (rekapResetBtn) rekapResetBtn.classList.add('hidden');
         if (map) {
           if (geojsonLayer) {
             map.fitBounds(geojsonLayer.getBounds(), { padding: [15, 15], animate: !prefersReducedMotion() });
@@ -4549,6 +4902,7 @@
         }
       } else {
         if (btnReset) btnReset.classList.remove('hidden');
+        if (rekapResetBtn) rekapResetBtn.classList.remove('hidden');
         if (map) {
           if (layerByKabName[kabName]) {
             map.fitBounds(layerByKabName[kabName].getBounds(), { padding: [30, 30], maxZoom: 10, animate: !prefersReducedMotion() });
@@ -5382,6 +5736,166 @@
         var uid = String(item.idSppg || item.id || item.namaSppg);
         sppgMarkersMap[uid] = marker;
       });
+      renderSekolahLayer();
+    }
+
+    var sekolahLayer = null;
+    var SEKOLAH_PILOT_LIST = [];
+
+    function loadPilotSekolahData() {
+      fetch('/pilot-sekolah.json')
+        .then(function (res) {
+          if (!res.ok) return [];
+          return res.json();
+        })
+        .then(function (list) {
+          SEKOLAH_PILOT_LIST = Array.isArray(list) ? list : [];
+          renderSekolahLayer();
+        })
+        .catch(function () {
+          SEKOLAH_PILOT_LIST = [];
+        });
+    }
+
+    function getPilotSekolahForSppg(idSppg) {
+      if (!idSppg || !SEKOLAH_PILOT_LIST || !SEKOLAH_PILOT_LIST.length) return [];
+      var target = String(idSppg).trim();
+      return SEKOLAH_PILOT_LIST.filter(function (s) {
+        return String(s.dilayani_oleh_id_sppg || '').trim() === target;
+      });
+    }
+
+    function focusSppgAndSekolah(idSppg) {
+      closeModal();
+      var chk = document.getElementById('toggleSekolahLayer');
+      if (chk && !chk.checked) {
+        chk.checked = true;
+        renderSekolahLayer();
+      }
+      if (!DB || !DB.sppgItems || !map) return;
+      var item = DB.sppgItems.find(function (x) { return String(x.idSppg) === String(idSppg); });
+      if (!item) return;
+      var loc = parseSppgLocation(item);
+      if (loc && typeof loc.baseLat === 'number' && typeof loc.baseLng === 'number') {
+        map.flyTo([loc.baseLat, loc.baseLng], 12, { duration: 0.9 });
+        var mk = sppgMarkersMap[String(idSppg)];
+        if (mk && typeof mk.openPopup === 'function') {
+          setTimeout(function () { mk.openPopup(); }, 500);
+        }
+      }
+    }
+
+    function renderSekolahLayer() {
+      if (!sekolahLayer || typeof L === 'undefined') return;
+      sekolahLayer.clearLayers();
+
+      var badgeEl = document.getElementById('sekolahCountBadge');
+      var chk = document.getElementById('toggleSekolahLayer');
+      var activeItems = getFilteredSppgItems();
+      var sppgById = {};
+      activeItems.forEach(function (it) {
+        if (it.idSppg) sppgById[String(it.idSppg).trim()] = it;
+      });
+
+      var visibleSchools = (SEKOLAH_PILOT_LIST || []).filter(function (s) {
+        if (typeof s.lat !== 'number' || typeof s.lng !== 'number' || s.lat === 0 || s.lng === 0) return false;
+        if (selectedKab && selectedKab !== 'SEMUA' && String(s.kabupaten || '').toUpperCase() !== selectedKab) return false;
+        return true;
+      });
+
+      if (badgeEl) badgeEl.innerText = String(visibleSchools.length);
+      if (chk && !chk.checked) return;
+
+      var drawnRadiusIds = {};
+      var pilotRefSppg = null;
+      visibleSchools.forEach(function (s) {
+        if (!pilotRefSppg && s.dilayani_oleh_id_sppg) {
+          var pid = String(s.dilayani_oleh_id_sppg).trim();
+          pilotRefSppg = sppgById[pid] || (DB && DB.sppgItems ? DB.sppgItems.find(function (x) { return String(x.idSppg).trim() === pid; }) : null);
+        }
+      });
+      var pilotRefLoc = pilotRefSppg ? parseSppgLocation(pilotRefSppg) : null;
+
+      visibleSchools.forEach(function (s) {
+        var sppgId = String(s.dilayani_oleh_id_sppg || '').trim();
+        var sppg = sppgId ? (sppgById[sppgId] || (DB && DB.sppgItems ? DB.sppgItems.find(function (x) { return String(x.idSppg).trim() === sppgId; }) : null)) : null;
+        var sppgLoc = sppg ? parseSppgLocation(sppg) : null;
+        var distKm = null;
+
+        if (sppgLoc && typeof sppgLoc.baseLat === 'number' && typeof sppgLoc.baseLng === 'number') {
+          distKm = calcDistanceKm(sppgLoc.baseLat, sppgLoc.baseLng, s.lat, s.lng);
+
+          if (!drawnRadiusIds[sppgId]) {
+            drawnRadiusIds[sppgId] = true;
+            L.circle([sppgLoc.baseLat, sppgLoc.baseLng], {
+              radius: 6000,
+              color: '#2563eb',
+              weight: 1.5,
+              dashArray: '6 4',
+              fillColor: '#3b82f6',
+              fillOpacity: 0.05,
+              interactive: false
+            }).addTo(sekolahLayer);
+          }
+
+          L.polyline([[sppgLoc.baseLat, sppgLoc.baseLng], [s.lat, s.lng]], {
+            color: distKm <= 6 ? '#16a34a' : '#dc2626',
+            weight: 2,
+            dashArray: '4 4',
+            opacity: 0.85,
+            interactive: false
+          }).addTo(sekolahLayer);
+        } else if (pilotRefLoc && typeof pilotRefLoc.baseLat === 'number' && typeof pilotRefLoc.baseLng === 'number') {
+          distKm = calcDistanceKm(pilotRefLoc.baseLat, pilotRefLoc.baseLng, s.lat, s.lng);
+        }
+
+        var isBlank = s.status_layanan === 'blank_spot' || !sppgId;
+        var fillColor = isBlank ? '#f97316' : '#16a34a';
+        var marker = L.circleMarker([s.lat, s.lng], {
+          radius: isBlank ? 6 : 7,
+          fillColor: fillColor,
+          color: '#ffffff',
+          weight: 2,
+          fillOpacity: 0.96
+        });
+
+        var refName = sppg ? sppg.namaSppg : (pilotRefSppg ? pilotRefSppg.namaSppg : 'SPPG Pilot');
+        var distText = distKm !== null
+          ? ('<br/><b>Jarak ke ' + (isBlank ? 'SPPG Pilot' : 'SPPG') + ':</b> <span style="color:' + (distKm <= 6 ? (isBlank ? '#c2410c' : '#15803d') : '#dc2626') + ';font-weight:700;">' + distKm.toFixed(2) + ' km</span> (' + (distKm <= 6 ? 'Dalam radius 6 km' : 'Di luar 6 km') + ')')
+          : '';
+
+        var tipSekolah =
+          '<div>' +
+          '<div style="font-weight:800;color:' + (isBlank ? '#fdba74' : '#86efac') + ';">' + escapeHtml(s.nama) + '</div>' +
+          '<div>' + (isBlank ? 'BLANK SPOT' : 'DILAYANI') + ' &bull; ' + escapeHtml(s.jenjang) + (s.jumlah_pm ? (' &bull; ' + s.jumlah_pm.toLocaleString('id-ID') + ' Siswa') : '') + '</div>' +
+          '</div>';
+        marker.bindTooltip(tipSekolah, { direction: 'top', offset: [0, -6], className: 'leaflet-tooltip-own' });
+
+        var sppgBtn = sppg
+          ? ('<button type="button" onclick="openPublicModalById(\'' + escapeJsStr(sppg.idSppg) + '\')" style="margin-top:7px;width:100%;background:#15803d;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;">Lihat Profil SPPG Pelayan</button>')
+          : '';
+
+        var statusBadgeHtml = isBlank
+          ? '<span style="display:inline-block;padding:2px 6px;border-radius:4px;background:#ffedd5;color:#c2410c;font-weight:800;font-size:10px;">BLANK SPOT (BELUM DILAYANI)</span>'
+          : '<span style="display:inline-block;padding:2px 6px;border-radius:4px;background:#dcfce7;color:#15803d;font-weight:800;font-size:10px;">DILAYANI</span>';
+
+        var popupSekolah =
+          '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:12px;line-height:1.45;min-width:230px;">' +
+          '<div style="margin-bottom:4px;">' + statusBadgeHtml + ' <span style="font-size:10px;font-weight:700;color:#475569;">' + escapeHtml(s.jenjang) + '</span></div>' +
+          '<strong style="color:#0f172a;font-size:13px;display:block;margin-bottom:5px;">' + escapeHtml(s.nama) + '</strong>' +
+          '<div style="font-size:11px;color:#334155;">' +
+          '<b>NPSN:</b> ' + escapeHtml(s.npsn || '-') + '<br/>' +
+          '<b>Kelurahan:</b> ' + escapeHtml(s.kelurahan || '-') + ', Kec. ' + escapeHtml(s.kecamatan || '-') + '<br/>' +
+          '<b>Jumlah Siswa (PM):</b> <strong style="color:#0a2558;">' + (s.jumlah_pm ? s.jumlah_pm.toLocaleString('id-ID') : 'Belum diisi') + '</strong><br/>' +
+          '<b>Status Layanan:</b> ' + escapeHtml(isBlank ? ('Blank Spot (Belum masuk daftar ' + refName + ')') : ('Dilayani oleh ' + refName)) +
+          distText +
+          '</div>' +
+          sppgBtn +
+          '</div>';
+
+        marker.bindPopup(popupSekolah);
+        sekolahLayer.addLayer(marker);
+      });
     }
 
     // =========================================================================
@@ -5602,7 +6116,7 @@
           wrapStatus.classList.add('hidden');
         } else {
           wrapMitra.classList.add('hidden');
-          wrapStatus.classList.add('hidden');
+          wrapStatus.classList.remove('hidden');
         }
       }
 
@@ -5690,13 +6204,13 @@
       var count = checkedCbs.length;
 
       if (total === 0 || count === total) {
-        btnLabel.innerText = 'Semua Jenis Mitra (' + total + ')';
+        btnLabel.innerText = 'Semua Mitra (' + total + ')';
       } else if (count === 0) {
-        btnLabel.innerText = 'Pilih Jenis Mitra (0)';
+        btnLabel.innerText = 'Pilih Mitra (0)';
       } else if (count === 1) {
         btnLabel.innerText = 'Mitra: ' + (checkedCbs[0].getAttribute('data-label') || '1 Jenis');
       } else {
-        btnLabel.innerText = count + ' Jenis Mitra Dipilih';
+        btnLabel.innerText = count + ' Mitra Dipilih';
       }
     }
 
@@ -5767,9 +6281,9 @@
       var count = checkedCbs.length;
 
       if (total === 0 || count === total) {
-        btnLabel.innerText = 'Semua Status SPPG (' + total + ')';
+        btnLabel.innerText = 'Semua Status (' + total + ')';
       } else {
-        btnLabel.innerText = count + ' Status SPPG Dipilih';
+        btnLabel.innerText = count + ' Status Dipilih';
       }
     }
 
@@ -5834,6 +6348,11 @@
 
       // MODE 2: REKAPITULASI STATUS OPERASIONAL UNIT SPPG
       if (isStatusMode) {
+        var allStatusCbs = document.querySelectorAll('.rekap-status-cb');
+        var checkedStatusIds = Array.from(document.querySelectorAll('.rekap-status-cb:checked')).map(function (cb) {
+          return cb.value;
+        });
+        var isAllStatusSelected = (allStatusCbs.length === 0) || (checkedStatusIds.length === allStatusCbs.length);
 
         var totalUnitsProv = 0;
         var opsUnitsProv = 0;
@@ -5853,6 +6372,10 @@
           if (DB.sppgItems && DB.sppgItems.length > 0) {
             DB.sppgItems.forEach(function (it) {
               if (it.kabupaten === r.wilayah) {
+                if (!isAllStatusSelected) {
+                  var det = getItemDetailedStatusObj(it);
+                  if (checkedStatusIds.indexOf(det.id) === -1) return;
+                }
                 totalUnits++;
                 var cat = getSppgStatusCategory(it);
                 if (cat === 'BEROPERASI') opsUnits++;
@@ -6365,6 +6888,32 @@
         '<div><strong>BPJS Relawan:</strong> ' + escapeHtml(r.bpjs) + '</div>' +
         '<div><strong>Instagram Unit:</strong> ' + formatSocmed(r.ig, 'instagram') + '</div>' +
         '</div>' +
+        (function () {
+          var served = getPilotSekolahForSppg(r.idSppg);
+          if (!served.length) return '';
+          var totalSekolahPm = served.reduce(function (acc, s) { return acc + (Number(s.jumlah_pm) || 0); }, 0);
+          var rowsHtml = served.map(function (s) {
+            var d = (loc && typeof loc.baseLat === 'number' && typeof loc.baseLng === 'number')
+              ? calcDistanceKm(loc.baseLat, loc.baseLng, s.lat, s.lng).toFixed(2) + ' km'
+              : '-';
+            return '<tr style="border-bottom:1px solid #e2e8f0;">' +
+              '<td style="padding:6px 8px;font-weight:700;color:#0f172a;">' + escapeHtml(s.nama) + '<div style="font-size:0.68rem;color:#64748b;font-weight:500;">NPSN: ' + escapeHtml(s.npsn) + ' &bull; Kel. ' + escapeHtml(s.kelurahan) + '</div></td>' +
+              '<td style="padding:6px 8px;">' + escapeHtml(s.jenjang) + '</td>' +
+              '<td style="padding:6px 8px;text-align:right;font-weight:700;color:#047857;">' + d + '</td>' +
+              '<td style="padding:6px 8px;text-align:right;font-weight:800;color:#0a2558;">' + (s.jumlah_pm || 0).toLocaleString('id-ID') + '</td>' +
+              '</tr>';
+          }).join('');
+          return '<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle);">' +
+            '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
+            '<h4 style="font-size:0.78rem;font-weight:800;color:#1e3a8a;margin:0;">4. Sasaran Sekolah Dilayani (' + served.length + ' Sekolah &bull; ' + totalSekolahPm.toLocaleString('id-ID') + ' Siswa)</h4>' +
+            '<button type="button" onclick="focusSppgAndSekolah(\'' + escapeJsStr(r.idSppg) + '\')" style="background:#2563eb;color:#fff;border:none;padding:5px 10px;border-radius:6px;font-size:0.72rem;font-weight:700;cursor:pointer;">Fokus Peta &amp; Radius 6 km</button>' +
+            '</div>' +
+            '<div style="overflow-x:auto;border:1px solid #cbd5e1;border-radius:8px;background:#fff;">' +
+            '<table style="width:100%;border-collapse:collapse;font-size:0.74rem;">' +
+            '<thead><tr style="background:#f8fafc;color:#475569;text-align:left;"><th style="padding:6px 8px;">Sekolah</th><th style="padding:6px 8px;">Jenjang</th><th style="padding:6px 8px;text-align:right;">Jarak</th><th style="padding:6px 8px;text-align:right;">Siswa</th></tr></thead>' +
+            '<tbody>' + rowsHtml + '</tbody>' +
+            '</table></div></div>';
+        })() +
         '<p style="font-size:0.72rem;color:var(--ink-muted);padding-top:8px;border-top:1px solid var(--border-subtle);">' +
         'Catatan Privasi: Sesuai UU Pelindungan Data Pribadi (UU PDP), nomor telepon pribadi personel dan dokumen internal tidak ditampilkan pada portal publik.' +
         '</p>' +
